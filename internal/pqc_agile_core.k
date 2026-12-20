@@ -1,4 +1,4 @@
-namespace core;
+namespace pqc_agile_core;
 
 import std;
 

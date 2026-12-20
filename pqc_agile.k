@@ -1,7 +1,7 @@
 namespace pqc_agile;
 
 import std;
-import .internal.core;
+import .internal.pqc_agile_core;
 
 struct PolicyDecision {
     ok:                bool = false,
@@ -25,13 +25,13 @@ fn evaluate_suite(policy_mode: i64, kem_id: i64, sig_id: i64, prev_epoch_level: 
     if policy_mode < 0 || policy_mode > 2 {
         return PolicyDecision { ok: false, rc: 1, .. };
     }
-    let kl = core::kem_level(kem_id);
-    let sl = core::sig_level(sig_id);
+    let kl = pqc_agile_core::kem_level(kem_id);
+    let sl = pqc_agile_core::sig_level(sig_id);
     if kl < 0 || sl < 0 {
         return PolicyDecision { ok: false, rc: 2, .. };
     }
-    let eff_level = core::min_i64(kl, sl);
-    let cnsa_ok = core::kem_is_cnsa2(kem_id) && core::sig_is_cnsa2(sig_id);
+    let eff_level = pqc_agile_core::min_i64(kl, sl);
+    let cnsa_ok = pqc_agile_core::kem_is_cnsa2(kem_id) && pqc_agile_core::sig_is_cnsa2(sig_id);
 
     let min_req = if policy_mode == 0 { 1 } else if policy_mode == 1 { 3 } else { 5 };
     if eff_level < min_req || eff_level < prev_epoch_level {
