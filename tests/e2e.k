@@ -23,5 +23,8 @@ fn main() {
     assert(!bad_p.ok && bad_p.rc == 1);
     let cls = pqc_agile::evaluate_suite(0, 0, 2, 0);
     assert(!cls.ok && cls.rc == 3);
+    assert(pqc_agile::evaluate_suite(0, 99, 1, 0).rc == 2);
+    assert(pqc_agile::evaluate_suite(0, 1, 99, 0).rc == 2);
+    assert(pqc_agile::agile_diagnostic(99) == "unknown agile policy error");
     print("E2E OK");
 }
