@@ -1,0 +1,8 @@
+{
+  "scope": "密码敏捷与后量子迁移策略引擎：NIST 安全级别 (L1/L3/L5) 评估、CNSA 2.0 合规审查（要求 ML-KEM-1024 + ML-DSA-87）与跨纪元抗降级保护。",
+  "domain": "策略模式 (0=混合过渡/1=强制PQC/2=CNSA2.0/3=非法) x KEM算法 (0..4) x SIG算法 (0..4) x 前纪元级别 (0/1/3) 共 300 组策略状态。",
+  "mutant": [
+    "    if eff_level < min_req || eff_level < prev_epoch_level {",
+    "    if eff_level < min_req && eff_level < prev_epoch_level {"
+  ]
+}
