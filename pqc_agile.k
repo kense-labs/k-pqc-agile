@@ -21,7 +21,7 @@ fn agile_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // policy_mode: 0=HYBRID_TRANSITION (min L1), 1=PQC_REQUIRED (min L3), 2=CNSA_2_0 (L5 ML-KEM-1024 + ML-DSA-87)
-fn evaluate_suite(policy_mode: i64, kem_id: i64, sig_id: i64, prev_epoch_level: i64) -> PolicyDecision {
+inline fn evaluate_suite(policy_mode: i64, kem_id: i64, sig_id: i64, prev_epoch_level: i64) -> PolicyDecision {
     if policy_mode < 0 || policy_mode > 2 {
         return PolicyDecision { ok: false, rc: 1, .. };
     }
@@ -33,7 +33,7 @@ fn evaluate_suite(policy_mode: i64, kem_id: i64, sig_id: i64, prev_epoch_level: 
     let eff_level = pqc_agile_core::min_i64(kl, sl);
     let cnsa_ok = pqc_agile_core::kem_is_cnsa2(kem_id) && pqc_agile_core::sig_is_cnsa2(sig_id);
 
-    let min_req = if policy_mode == 0 { 1 } else if policy_mode == 1 { 3 } else { 5 };
+    let min_req = (policy_mode << 1) + 1;
     if eff_level < min_req || eff_level < prev_epoch_level {
         return PolicyDecision {
             ok:                false,
